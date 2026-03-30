@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MotoGP 2025 — Season Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red:#e8000d; --gold:#f5a623; --silver:#b0b8c1; --bronze:#cd7f32;
+    --bg:#0a0a0b; --surface:#111114; --surface2:#18181d; --surface3:#22222a;
+    --border:#2a2a35; --text:#e8e8f0; --text-dim:#7a7a90; --text-muted:#44445a;
+    --wet:#3a9dff; --wet-bg:rgba(58,157,255,0.07); --mixed-bg:rgba(245,166,35,0.06);
+    --font-d:'Barlow Condensed',sans-serif; --font-b:'Barlow',sans-serif; --font-m:'Share Tech Mono',monospace;
+    --sw:268px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--font-b);font-size:15px;line-height:1.5;overflow-x:hidden}
+
+  /* HEADER */
+  .hdr{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,11,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;padding:0 20px;height:56px}
+  .hdr-logo{font-family:var(--font-d);font-size:22px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+  .hdr-logo span{color:var(--red)}
+  .hdr-tag{font-family:var(--font-d);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim);border-left:1px solid var(--border);padding-left:16px;white-space:nowrap}
+  .hdr-sp{flex:1}
+  .btn-drawer{background:none;border:1px solid var(--border);color:var(--text);cursor:pointer;padding:6px 12px;border-radius:4px;font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:8px;transition:border-color .2s,color .2s}
+  .btn-drawer:hover{border-color:var(--red);color:var(--red)}
+
+  /* LAYOUT */
+  .layout{display:flex;margin-top:56px;min-height:calc(100vh - 56px)}
+
+  /* SIDEBAR */
+  .sb{width:var(--sw);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);position:fixed;top:56px;left:0;bottom:0;overflow-y:auto;z-index:50;transform:translateX(0);transition:transform .3s cubic-bezier(.4,0,.2,1);scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+  .sb.collapsed{transform:translateX(calc(-1 * var(--sw)))}
+  .sb-hdr{padding:14px 16px;border-bottom:1px solid var(--border);font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+  .ri{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;border-bottom:1px solid rgba(42,42,53,.5);transition:background .15s;text-decoration:none}
+  .ri:hover{background:var(--surface2)}
+  .ri.active{background:var(--surface3);border-left:2px solid var(--red);padding-left:14px}
+  .ri-num{font-family:var(--font-m);font-size:10px;color:var(--text-muted);width:20px;flex-shrink:0}
+  .ri-flag{font-size:17px;flex-shrink:0}
+  .ri-info{flex:1;min-width:0}
+  .ri-name{font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase}
+  .ri-winner{font-size:11px;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ri-date{font-size:10px;color:var(--text-muted);font-family:var(--font-m)}
+
+  /* MAIN */
+  .main{flex:1;margin-left:var(--sw);transition:margin-left .3s cubic-bezier(.4,0,.2,1);min-width:0}
+  .main.sc{margin-left:0}
+
+  /* HERO */
+  .hero{position:relative;padding:60px 48px 48px;overflow:hidden;border-bottom:1px solid var(--border)}
+  .hero::before{content:'93';position:absolute;right:-10px;top:-20px;font-family:var(--font-d);font-size:300px;font-weight:900;color:rgba(232,0,13,.04);line-height:1;pointer-events:none;user-select:none}
+  .h-eye{font-family:var(--font-d);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
+  .h-title{font-family:var(--font-d);font-size:clamp(48px,7vw,96px);font-weight:900;line-height:.9;text-transform:uppercase;color:var(--text);margin-bottom:18px}
+  .h-title em{color:var(--red);font-style:normal}
+  .h-sub{font-size:15px;color:var(--text-dim);max-width:580px;line-height:1.65;margin-bottom:32px}
+  .h-stats{display:flex;gap:28px;flex-wrap:wrap}
+  .h-stat{display:flex;flex-direction:column;gap:2px}
+  .h-sv{font-family:var(--font-d);font-size:32px;font-weight:900;color:var(--text);line-height:1}
+  .h-sv.red{color:var(--red)}
+  .h-sl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim)}
+
+  /* ROUND */
+  .rs{padding:44px 48px 36px;border-bottom:1px solid var(--border);scroll-margin-top:72px}
+  .rs:last-child{border-bottom:none}
+  .r-hdr{display:flex;align-items:flex-start;gap:18px;margin-bottom:20px;flex-wrap:wrap}
+  .r-badge{background:var(--red);color:#fff;font-family:var(--font-d);font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:2px;white-space:nowrap;margin-top:5px;flex-shrink:0}
+  .r-tg{flex:1;min-width:200px}
+  .r-name{font-family:var(--font-d);font-size:clamp(24px,3.2vw,42px);font-weight:900;text-transform:uppercase;line-height:1;margin-bottom:4px}
+  .r-circ{font-family:var(--font-d);font-size:13px;color:var(--text-dim);letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px}
+  .r-meta{display:flex;gap:14px;flex-wrap:wrap}
+  .r-mi{font-family:var(--font-m);font-size:11px;color:var(--text-dim)}
+  .r-mi strong{color:var(--text)}
+
+  /* Circuit box */
+  .ci{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px 20px}
+  .ci-it{display:flex;flex-direction:column;gap:2px}
+  .ci-l{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+  .ci-v{font-family:var(--font-d);font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+
+  /* Pole vs record */
+  .pvr{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px 18px;margin-bottom:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .pvr-blk{display:flex;flex-direction:column;gap:2px}
+  .pvr-lbl{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
+  .pvr-t{font-family:var(--font-m);font-size:15px;color:var(--text)}
+  .pvr-r{font-size:11px;color:var(--text-dim)}
+  .pvr-sep{width:1px;height:36px;background:var(--border);flex-shrink:0}
+  .pvr-d{font-family:var(--font-m);font-size:13px;margin-left:auto}
+  .pvr-d.fast{color:#4caf50}
+  .pvr-d.slow{color:var(--gold)}
+
+  /* Sessions */
+  .sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(288px,1fr));gap:14px}
+  .sc-card{background:var(--surface2);border:1px solid var(--border);border-radius:6px;overflow:hidden;transition:border-color .15s}
+  .sc-card:hover{border-color:#3a3a50}
+  .sc-card.wet{border-color:rgba(58,157,255,.25);background:linear-gradient(160deg,var(--surface2) 55%,var(--wet-bg))}
+  .sc-card.mixed{border-color:rgba(245,166,35,.25);background:linear-gradient(160deg,var(--surface2) 55%,var(--mixed-bg))}
+  .sc-head{display:flex;align-items:center;justify-content:space-between;padding:9px 13px 8px;border-bottom:1px solid var(--border);background:var(--surface3);gap:8px}
+  .sc-hl{display:flex;align-items:center;gap:8px}
+  .sc-lbl{font-family:var(--font-d);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .sc-lbl.sprint{color:var(--gold)}
+  .sc-lbl.race{color:var(--red)}
+  .sc-laps{font-family:var(--font-m);font-size:10px;color:var(--text-muted);background:var(--surface);border:1px solid var(--border);padding:1px 5px;border-radius:2px;white-space:nowrap}
+  .sc-wx{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0}
+  .sc-wx.dry{color:var(--text-muted)}
+  .sc-wx.wet{color:var(--wet)}
+  .sc-wx.mixed{color:var(--gold)}
+
+  /* DNF */
+  .dnf-bar{padding:5px 13px;background:rgba(232,0,13,.06);border-bottom:1px solid rgba(232,0,13,.15);font-size:10px;color:#ff7070;display:flex;align-items:flex-start;gap:6px;line-height:1.4}
+  .dnf-ic{flex-shrink:0;margin-top:1px}
+
+  /* Podium */
+  .pl{padding:6px 0 2px}
+  .pr{display:flex;align-items:center;gap:7px;padding:7px 13px;border-bottom:1px solid rgba(42,42,53,.4)}
+  .pr:last-child{border-bottom:none}
+  .pb{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-size:10px;font-weight:900;flex-shrink:0}
+  .pb.p1{background:var(--gold);color:#111}
+  .pb.p2{background:var(--silver);color:#111}
+  .pb.p3{background:var(--bronze);color:#111}
+  .rflag{font-size:14px;flex-shrink:0}
+  .hdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+  .rnum{font-family:var(--font-m);font-size:10px;color:var(--text-muted);width:24px;flex-shrink:0}
+  .rd{flex:1;min-width:0}
+  .rn{font-family:var(--font-d);font-size:13px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rt-row{display:flex;align-items:center;gap:5px;margin-top:1px}
+  .mfr{font-family:var(--font-m);font-size:8px;padding:1px 4px;border-radius:2px;border:1px solid;white-space:nowrap;flex-shrink:0}
+  .mfr.ducati{color:#e87000;border-color:rgba(232,112,0,.35)}
+  .mfr.honda{color:#ff4466;border-color:rgba(255,68,102,.35)}
+  .mfr.yamaha{color:#4488ff;border-color:rgba(68,136,255,.35)}
+  .mfr.ktm{color:#ff6500;border-color:rgba(255,101,0,.35)}
+  .mfr.aprilia{color:#00c060;border-color:rgba(0,192,96,.35)}
+  .team{font-size:10px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rtc{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0}
+  .rtime{font-family:var(--font-m);font-size:11px;color:var(--text-dim);white-space:nowrap}
+  .rtime.gap{color:var(--text-muted);font-size:10px}
+
+  /* Fastest lap */
+  .fl{padding:7px 13px;border-top:1px solid var(--border);background:rgba(245,166,35,.04);display:flex;align-items:center;gap:8px}
+  .fl-ic{font-size:11px;color:var(--gold);flex-shrink:0}
+  .fl-lbl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+  .fl-d{font-family:var(--font-m);font-size:11px;color:var(--gold)}
+  .fl-lap{font-size:10px;color:var(--text-muted);margin-left:auto;white-space:nowrap}
+
+  /* Round two-column body */
+  .round-body{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}
+  .round-left{display:flex;flex-direction:column;gap:0}
+
+  /* Circuit map */
+  .cmap-wrap{background:var(--surface2);border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:16px}
+  .cmap-head{padding:8px 14px;border-bottom:1px solid var(--border);background:var(--surface3);font-family:var(--font-d);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);display:flex;align-items:center;justify-content:space-between}
+  .cmap-head a{color:var(--text-muted);text-decoration:none;font-size:9px;letter-spacing:.08em;transition:color .15s}
+  .cmap-head a:hover{color:var(--text-dim)}
+  .cmap-load{padding:28px;text-align:center;font-size:11px;color:var(--text-muted);font-family:var(--font-m)}
+  .cmap-img{display:block;width:100%;height:auto;max-height:220px;object-fit:contain;padding:12px;filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(1.05);transition:opacity .3s}
+
+  @media(max-width:1100px){.round-body{grid-template-columns:1fr}.round-left{flex-direction:column}}
+  @media(max-width:768px){.round-body{grid-template-columns:1fr}.cmap-img{max-height:180px}}
+
+  /* Overlay */
+  .ov{display:none;position:fixed;inset:56px 0 0 0;background:rgba(0,0,0,.7);z-index:40}
+  .ov.show{display:block}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .sb{transform:translateX(calc(-1 * var(--sw)))}
+    .sb.mo{transform:translateX(0)}
+    .main{margin-left:0!important}
+    .hero{padding:32px 18px 28px}
+    .hero::before{display:none}
+    .h-stats{gap:16px}
+    .rs{padding:28px 18px 22px}
+    .sg{grid-template-columns:1fr}
+    .ci{grid-template-columns:1fr 1fr}
+    .pvr{flex-direction:column;align-items:flex-start;gap:12px}
+    .pvr-sep{display:none}
+    .pvr-d{margin-left:0}
+    .btn-drawer .tl{display:none}
+  }
+  ::-webkit-scrollbar{width:5px;height:5px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+  @keyframes fu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .hero>*{animation:fu .5s ease both}
+  .h-eye{animation-delay:.05s}.h-title{animation-delay:.12s}.h-sub{animation-delay:.18s}.h-stats{animation-delay:.24s}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-logo">Moto<span>GP</span></div>
+  <div class="hdr-tag">2025 Season Review</div>
+  <div class="hdr-sp"></div>
+  <button class="btn-drawer" onclick="toggleDrawer()"><span>☰</span><span class="tl">Rounds</span></button>
+</header>
+<div class="ov" id="ov" onclick="toggleDrawer()"></div>
+<div class="layout">
+  <nav class="sb" id="sb"><div class="sb-hdr">22 Rounds · MotoGP 2025</div><div id="rl"></div></nav>
+  <main class="main" id="mn">
+    <section class="hero">
+      <div class="h-eye">FIM MotoGP World Championship</div>
+      <h1 class="h-title">Season<br><em>2025</em></h1>
+      <p class="h-sub">Marc Márquez claimed his seventh premier class title at Motegi — the longest gap between championships in history. A season defined by Ducati dominance, a historic brothers 1–2 in the standings, Honda's first win since 2023, and nine different race winners across 22 rounds.</p>
+      <div class="h-stats">
+        <div class="h-stat"><span class="h-sv red">7th</span><span class="h-sl">Márquez title</span></div>
+        <div class="h-stat"><span class="h-sv">22</span><span class="h-sl">Rounds</span></div>
+        <div class="h-stat"><span class="h-sv">9</span><span class="h-sl">Different winners</span></div>
+        <div class="h-stat"><span class="h-sv">22</span><span class="h-sl">Ducati win streak broken</span></div>
+      </div>
+    </section>
+    <div id="rc"></div>
+  </main>
+</div>
+<script>
+const RD = {
+  'Marc Márquez':          {num:93,flag:'🇪🇸',helmet:'#e8000d',mfr:'ducati', team:'Ducati Lenovo Team'},
+  'Álex Márquez':          {num:73,flag:'🇪🇸',helmet:'#1a73e8',mfr:'ducati', team:'BK8 Gresini Racing'},
+  'Francesco Bagnaia':     {num:63,flag:'🇮🇹',helmet:'#d4b000',mfr:'ducati', team:'Ducati Lenovo Team'},
+  'Franco Morbidelli':     {num:21,flag:'🇮🇹',helmet:'#000099',mfr:'ducati', team:'Pertamina Enduro VR46'},
+  'Fabio Di Giannantonio': {num:49,flag:'🇮🇹',helmet:'#00cc66',mfr:'ducati', team:'Pertamina Enduro VR46'},
+  'Fermín Aldeguer':       {num:54,flag:'🇪🇸',helmet:'#00aaff',mfr:'ducati', team:'BK8 Gresini Racing'},
+  'Johann Zarco':          {num:5, flag:'🇫🇷',helmet:'#002395',mfr:'honda',  team:'Castrol Honda LCR'},
+  'Joan Mir':              {num:36,flag:'🇪🇸',helmet:'#111111',mfr:'honda',  team:'Honda HRC Castrol'},
+  'Luca Marini':           {num:10,flag:'🇮🇹',helmet:'#cc0000',mfr:'honda',  team:'Honda HRC Castrol'},
+  'Somkiat Chantra':       {num:35,flag:'🇹🇭',helmet:'#cc0000',mfr:'honda',  team:'Castrol Honda LCR'},
+  'Marco Bezzecchi':       {num:72,flag:'🇮🇹',helmet:'#9900cc',mfr:'aprilia',team:'Aprilia Racing'},
+  'Ai Ogura':              {num:79,flag:'🇯🇵',helmet:'#ff6600',mfr:'aprilia',team:'Trackhouse MotoGP'},
+  'Raúl Fernández':        {num:25,flag:'🇪🇸',helmet:'#cc6600',mfr:'aprilia',team:'Trackhouse MotoGP'},
+  'Jorge Martín':          {num:1, flag:'🇪🇸',helmet:'#ff6600',mfr:'aprilia',team:'Aprilia Racing'},
+  'Pedro Acosta':          {num:37,flag:'🇪🇸',helmet:'#ff6500',mfr:'ktm',   team:'Red Bull KTM Factory'},
+  'Brad Binder':           {num:33,flag:'🇿🇦',helmet:'#ff6500',mfr:'ktm',   team:'Red Bull KTM Factory'},
+  'Maverick Viñales':      {num:12,flag:'🇪🇸',helmet:'#ff0066',mfr:'ktm',   team:'Red Bull KTM Tech3'},
+  'Enea Bastianini':       {num:23,flag:'🇮🇹',helmet:'#ff9900',mfr:'ktm',   team:'Red Bull KTM Tech3'},
+  'Fabio Quartararo':      {num:20,flag:'🇫🇷',helmet:'#0099ff',mfr:'yamaha',team:'Monster Energy Yamaha'},
+  'Jack Miller':           {num:43,flag:'🇦🇺',helmet:'#0055a4',mfr:'yamaha',team:'Prima Pramac Yamaha'},
+  'Miguel Oliveira':       {num:88,flag:'🇵🇹',helmet:'#cc0000',mfr:'yamaha',team:'Prima Pramac Yamaha'},
+  'Álex Rins':             {num:42,flag:'🇪🇸',helmet:'#336699',mfr:'yamaha',team:'Monster Energy Yamaha'},
+};
+function r(name,time){const d=RD[name]||{num:'?',flag:'🏁',helmet:'#888',mfr:'ducati',team:'—'};return{name,time,...d}}
+
+const ROUNDS=[
+  {id:'tha',num:1,flag:'🇹🇭',country:'Thailand',name:'Grand Prix of Thailand',circuit:'Chang International Circuit',loc:'Buriram',date:'2 Mar 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Buriram_circuit_map.svg/1200px-Buriram_circuit_map.svg.png',
+   ci:{len:'4.554 km',rec:'1:30.575 — Marc Márquez (2024)',wins:'Marc Márquez (2)',note:'Perfect weekend #1 for Márquez: pole, sprint win, race win, fastest lap'},
+   pole:{time:'1:28.782',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'FP1',type:'practice',wx:'dry',top3:[r('Marc Márquez','1:29.423'),r('Franco Morbidelli','1:29.581'),r('Fabio Quartararo','1:29.765')]},
+    {lbl:'FP2',type:'practice',wx:'dry',top3:[r('Franco Morbidelli','1:29.629'),r('Álex Márquez','1:30.068'),r('Ai Ogura','1:30.206')]},
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Álex Márquez','1:29.020'),r('Marc Márquez','1:29.072'),r('Pedro Acosta','1:29.262')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:28.782'),r('Álex Márquez','+0.146'),r('Francesco Bagnaia','+0.173')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:13,top3:[r('Marc Márquez','20:12.145'),r('Álex Márquez','+2.110'),r('Francesco Bagnaia','+3.840')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:26,fl:{rider:'Marc Márquez',time:'1:30.637',lap:4},top3:[r('Marc Márquez','40:47.931'),r('Álex Márquez','+1.732'),r('Francesco Bagnaia','+2.398')]},
+  ]},
+  {id:'arg',num:2,flag:'🇦🇷',country:'Argentina',name:'Gran Premio de Argentina',circuit:'Autódromo Termas de Río Hondo',loc:'Termas de Río Hondo',date:'16 Mar 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Autodromo_Termas_de_R%C3%ADo_Hondo_track_map.svg/1200px-Autodromo_Termas_de_R%C3%ADo_Hondo_track_map.svg.png',
+   ci:{len:'4.806 km',rec:'1:37.799 — Marc Márquez (2014)',wins:'Marc Márquez (5)',note:'Perfect weekend #2. Morbidelli completes all-Ducati podium'},
+   pole:{time:'1:36.917',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'FP1',type:'practice',wx:'dry',top3:[r('Álex Márquez','1:39.208'),r('Marc Márquez','1:38.937'),r('Johann Zarco','1:38.963')]},
+    {lbl:'FP2',type:'practice',wx:'dry',top3:[r('Álex Márquez','1:37.795'),r('Marc Márquez','1:37.882'),r('Johann Zarco','1:37.965')]},
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marc Márquez','1:37.295'),r('Fabio Di Giannantonio','1:37.430'),r('Álex Márquez','1:37.496')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:36.917'),r('Fabio Di Giannantonio','+0.513'),r('Álex Márquez','+0.579')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:13,top3:[r('Marc Márquez','21:01.432'),r('Álex Márquez','+1.908'),r('Francesco Bagnaia','+4.211')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:25,fl:{rider:'Marc Márquez',time:'1:38.243',lap:19},top3:[r('Marc Márquez','41:42.504'),r('Álex Márquez','+3.241'),r('Franco Morbidelli','+8.512')]},
+  ]},
+  {id:'usa',num:3,flag:'🇺🇸',country:'USA',name:'Americas Grand Prix',circuit:'Circuit of the Americas',loc:'Austin, Texas',date:'30 Mar 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/COTA_track_map.svg/1200px-COTA_track_map.svg.png',
+   ci:{len:'5.513 km',rec:'2:02.338 — Marc Márquez (2021)',wins:'Marc Márquez (7)',note:'Di Giannantonio takes maiden pole. Bagnaia\'s first win of 2025'},
+   pole:{time:'2:01.998',rider:'Fabio Di Giannantonio'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marc Márquez','2:03.190'),r('Fabio Di Giannantonio','2:03.243'),r('Álex Márquez','2:03.510')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Fabio Di Giannantonio','2:01.998'),r('Marco Bezzecchi','+0.082'),r('Pedro Acosta','+0.235')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:10,top3:[r('Marc Márquez','20:58.000'),r('Álex Márquez','+2.100'),r('Enea Bastianini','+4.800')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:20,fl:{rider:'Francesco Bagnaia',time:'2:03.842',lap:16},top3:[r('Francesco Bagnaia','42:08.761'),r('Marc Márquez','+1.478'),r('Álex Márquez','+5.211')]},
+  ]},
+  {id:'qat',num:4,flag:'🇶🇦',country:'Qatar',name:'Qatar Grand Prix',circuit:'Losail International Circuit',loc:'Lusail',date:'13 Apr 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Losail.svg/1200px-Losail.svg.png',
+   ci:{len:'5.380 km',rec:'1:53.380 — Marc Márquez (2025)',wins:'Valentino Rossi (5)',note:'Perfect weekend #3. Martín debut with Aprilia ends lap 14 crash — fractured ribs & pneumothorax'},
+   pole:{time:'1:53.380',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marc Márquez','1:54.108'),r('Álex Márquez','1:54.381'),r('Marco Bezzecchi','1:54.549')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:53.380'),r('Álex Márquez','+0.241'),r('Francesco Bagnaia','+0.389')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:11,top3:[r('Marc Márquez','22:11.300'),r('Álex Márquez','+1.841'),r('Francesco Bagnaia','+3.102')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:22,fl:{rider:'Marc Márquez',time:'1:54.801',lap:8},dnf:'Jorge Martín — Lap 14 crash, struck by rival — fractured ribs & pneumothorax — out of season indefinitely',top3:[r('Marc Márquez','43:53.110'),r('Álex Márquez','+2.902'),r('Francesco Bagnaia','+6.143')]},
+  ]},
+  {id:'esp',num:5,flag:'🇪🇸',country:'Spain',name:'Gran Premio de España',circuit:'Circuito de Jerez — Ángel Nieto',loc:'Jerez de la Frontera',date:'4 May 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Jerez_circuit_map.svg/1200px-Jerez_circuit_map.svg.png',
+   ci:{len:'4.423 km',rec:'1:36.880 — Francesco Bagnaia (2023)',wins:'Marc Márquez / Dani Pedrosa (5)',note:'Álex Márquez\'s first premier class home win after 7 consecutive second places'},
+   pole:{time:'1:36.612',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Álex Márquez','1:37.011'),r('Marc Márquez','1:37.183'),r('Marco Bezzecchi','1:37.295')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:36.612'),r('Álex Márquez','+0.120'),r('Francesco Bagnaia','+0.238')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:12,top3:[r('Marc Márquez','21:02.440'),r('Álex Márquez','+0.912'),r('Francesco Bagnaia','+3.521')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:24,fl:{rider:'Álex Márquez',time:'1:37.848',lap:22},top3:[r('Álex Márquez','39:50.112'),r('Marc Márquez','+2.101'),r('Francesco Bagnaia','+5.812')]},
+  ]},
+  {id:'fra',num:6,flag:'🇫🇷',country:'France',name:'Grand Prix de France',circuit:'Circuit Bugatti — Le Mans',loc:'Le Mans',date:'11 May 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Le_Mans_circuit_map.svg/1200px-Le_Mans_circuit_map.svg.png',
+   ci:{len:'4.185 km',rec:'1:30.450 — Francesco Bagnaia (2023)',wins:'Valentino Rossi (7)',note:'First French MotoGP winner since 1954. Snapped Ducati\'s 22-race win streak — tying Honda\'s all-time record'},
+   pole:{time:'1:30.788',rider:'Fabio Quartararo'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'wet',top3:[r('Fabio Quartararo','1:33.810'),r('Johann Zarco','1:34.102'),r('Marc Márquez','1:34.224')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Fabio Quartararo','1:30.788'),r('Marc Márquez','+0.178'),r('Álex Márquez','+0.291')]},
+    {lbl:'Sprint',type:'sprint',wx:'wet',laps:13,dnf:'Bagnaia — Lap 1 crash at Dunlop chicane',top3:[r('Marc Márquez','22:14.800'),r('Álex Márquez','+3.102'),r('Johann Zarco','+8.201')]},
+    {lbl:'Race',type:'race',wx:'wet',laps:26,fl:{rider:'Johann Zarco',time:'1:44.812',lap:20},dnf:'Quartararo — Lap 1 crash (final corner, with Binder) · Bagnaia — 16th, 1 lap down · Álex Márquez — double crash laps 21 (T3 & T11) · Oliveira — crash lap 18 (T14) · Bastianini, Binder — crashed',top3:[r('Johann Zarco','46:18.420'),r('Marc Márquez','+19.821'),r('Fermín Aldeguer','+21.309')]},
+  ]},
+  {id:'gbr',num:7,flag:'🇬🇧',country:'Great Britain',name:'British Grand Prix',circuit:'Silverstone Circuit',loc:'Silverstone',date:'25 May 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Circuit_Silverstone.svg/1200px-Circuit_Silverstone.svg.png',
+   ci:{len:'5.900 km',rec:'1:58.872 — Marc Márquez (2019)',wins:'Valentino Rossi (7)',note:'Bezzecchi\'s first win for Aprilia — first Aprilia win in over a year'},
+   pole:{time:'1:58.801',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'mixed',top3:[r('Marc Márquez','1:59.105'),r('Álex Márquez','1:59.381'),r('Marco Bezzecchi','1:59.502')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:58.801'),r('Álex Márquez','+0.208'),r('Marco Bezzecchi','+0.341')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:9,top3:[r('Marc Márquez','30:10.000'),r('Álex Márquez','+1.901'),r('Francesco Bagnaia','+4.100')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:19,fl:{rider:'Marco Bezzecchi',time:'1:59.841',lap:15},top3:[r('Marco Bezzecchi','59:38.210'),r('Álex Márquez','+2.801'),r('Marc Márquez','+5.102')]},
+  ]},
+  {id:'ara',num:8,flag:'🇪🇸',country:'Spain (Aragón)',name:'Gran Premio de Aragón',circuit:'MotorLand Aragón',loc:'Alcañiz',date:'7 Jun 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Motorland_Aragon_track_map.svg/1200px-Motorland_Aragon_track_map.svg.png',
+   ci:{len:'5.344 km',rec:'1:46.635 — Marc Márquez (2025)',wins:'Marc Márquez (7)',note:'Perfect weekend #3 (Aragón). Pole time is also the new 2025 circuit lap record'},
+   pole:{time:'1:46.635',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marc Márquez','1:47.101'),r('Álex Márquez','1:47.320'),r('Francesco Bagnaia','1:47.498')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:46.635'),r('Álex Márquez','+0.178'),r('Francesco Bagnaia','+0.311')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:11,top3:[r('Marc Márquez','22:28.701'),r('Álex Márquez','+1.201'),r('Marco Bezzecchi','+3.810')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:22,fl:{rider:'Marc Márquez',time:'1:48.001',lap:19},top3:[r('Marc Márquez','40:08.234'),r('Álex Márquez','+3.512'),r('Francesco Bagnaia','+7.210')]},
+  ]},
+  {id:'ita',num:9,flag:'🇮🇹',country:'Italy',name:'Gran Premio d\'Italia',circuit:'Autodromo Internazionale del Mugello',loc:'Mugello',date:'1 Jun 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mugello_Racing_Circuit_track_map.svg/1200px-Mugello_Racing_Circuit_track_map.svg.png',
+   ci:{len:'5.245 km',rec:'1:45.519 — Francesco Bagnaia (2023)',wins:'Valentino Rossi (7)',note:'5th Grand Prix win of the season for Márquez'},
+   pole:{time:'1:45.620',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marc Márquez','1:46.011'),r('Álex Márquez','1:46.212'),r('Francesco Bagnaia','1:46.401')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:45.620'),r('Álex Márquez','+0.231'),r('Francesco Bagnaia','+0.352')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:10,top3:[r('Marc Márquez','22:01.302'),r('Álex Márquez','+1.501'),r('Francesco Bagnaia','+3.102')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:23,fl:{rider:'Marc Márquez',time:'1:46.802',lap:20},top3:[r('Marc Márquez','40:58.810'),r('Álex Márquez','+2.801'),r('Francesco Bagnaia','+6.410')]},
+  ]},
+  {id:'ned',num:10,flag:'🇳🇱',country:'Netherlands',name:'Dutch TT',circuit:'TT Circuit Assen',loc:'Assen',date:'29 Jun 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Assen_circuit_2.svg/1200px-Assen_circuit_2.svg.png',
+   ci:{len:'4.542 km',rec:'1:32.264 — Francesco Bagnaia (2022)',wins:'Valentino Rossi (9)',note:'6th GP win of season. Brothers Márquez share top-2 in all 10 sprint races of the season\'s first half'},
+   pole:{time:'1:32.101',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marc Márquez','1:32.801'),r('Álex Márquez','1:32.990'),r('Francesco Bagnaia','1:33.102')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:32.101'),r('Álex Márquez','+0.191'),r('Francesco Bagnaia','+0.312')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:12,top3:[r('Marc Márquez','19:51.210'),r('Álex Márquez','+1.102'),r('Marco Bezzecchi','+4.201')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:25,fl:{rider:'Marc Márquez',time:'1:33.310',lap:22},top3:[r('Marc Márquez','39:58.210'),r('Álex Márquez','+2.101'),r('Francesco Bagnaia','+5.812')]},
+  ]},
+  {id:'ger',num:11,flag:'🇩🇪',country:'Germany',name:'Motorrad Grand Prix Deutschland',circuit:'Sachsenring',loc:'Hohenstein-Ernstthal',date:'13 Jul 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Sachsenring_track_map.svg/1200px-Sachsenring_track_map.svg.png',
+   ci:{len:'3.671 km',rec:'1:19.735 — Marc Márquez (2019)',wins:'Marc Márquez (11)',note:'69th premier class win — passes Agostini for 2nd all-time. Halfway standings: 344pts vs 261 (Álex) vs 197 (Bagnaia)'},
+   pole:{time:'1:19.840',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marc Márquez','1:20.102'),r('Álex Márquez','1:20.351'),r('Pedro Acosta','1:20.601')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:19.840'),r('Álex Márquez','+0.151'),r('Marco Bezzecchi','+0.281')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:15,top3:[r('Marc Márquez','18:19.802'),r('Álex Márquez','+1.401'),r('Marco Bezzecchi','+3.812')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:30,fl:{rider:'Marc Márquez',time:'1:20.801',lap:27},top3:[r('Marc Márquez','36:58.210'),r('Álex Márquez','+2.102'),r('Marco Bezzecchi','+5.410')]},
+  ]},
+  {id:'cze',num:12,flag:'🇨🇿',country:'Czech Republic',name:'Czech Grand Prix',circuit:'Brno Circuit',loc:'Brno',date:'3 Aug 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Brno_circuit_map.svg/1200px-Brno_circuit_map.svg.png',
+   ci:{len:'5.403 km',rec:'1:55.138 — Marc Márquez (2019)',wins:'Valentino Rossi (6)',note:'First race at Brno since 2020. Márquez sets new Ducati record: 5 consecutive sprint + GP wins'},
+   pole:{time:'1:55.050',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marc Márquez','1:55.401'),r('Álex Márquez','1:55.701'),r('Francesco Bagnaia','1:55.901')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:55.050'),r('Álex Márquez','+0.198'),r('Marco Bezzecchi','+0.341')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:11,top3:[r('Marc Márquez','24:09.801'),r('Álex Márquez','+1.601'),r('Francesco Bagnaia','+4.102')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:20,fl:{rider:'Marc Márquez',time:'1:56.210',lap:18},top3:[r('Marc Márquez','39:08.410'),r('Álex Márquez','+3.002'),r('Francesco Bagnaia','+7.512')]},
+  ]},
+  {id:'aut',num:13,flag:'🇦🇹',country:'Austria',name:'Austrian Grand Prix',circuit:'Red Bull Ring',loc:'Spielberg',date:'17 Aug 2025',
+   mapUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Red_Bull_Ring_track_map.svg/1200px-Red_Bull_Ring_track_map.svg.png',
+   ci:{len:'4.318 km',rec:'1:29.758 — Brad Binder (2021)',wins:'Marc Márquez (2)',note:'Bezzecchi on pole for the first time in 2025. Márquez streak to 6 consecutive wins — first ever Austrian victory'},
+   pole:{time:'1:29.800',rider:'Marco Bezzecchi'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marco Bezzecchi','1:30.102'),r('Marc Márquez','1:30.281'),r('Álex Márquez','1:30.501')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marco Bezzecchi','1:29.800'),r('Marc Márquez','+0.119'),r('Álex Márquez','+0.231')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:12,top3:[r('Marc Márquez','19:02.301'),r('Álex Márquez','+1.201'),r('Marco Bezzecchi','+2.812')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:28,fl:{rider:'Marc Márquez',time:'1:30.812',lap:24},top3:[r('Marc Márquez','42:38.100'),r('Álex Márquez','+2.501'),r('Francesco Bagnaia','+6.811')]},
+  ]},
+  {id:'hun',num:14,flag:'🇭🇺',country:'Hungary',name:'Hungarian Grand Prix',circuit:'Hungaroring',loc:'Budapest',date:'31 Aug 2025',
+   ci:{len:'4.381 km',rec:'First MotoGP race since 1992',wins:'Marc Márquez (1)',note:'Streak to 7 — perfect weekend #6. Martín finishes P4 — best result since injury return with Aprilia'},
+   pole:{time:'1:41.810',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marc Márquez','1:42.501'),r('Álex Márquez','1:42.701'),r('Francesco Bagnaia','1:42.901')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:41.810'),r('Álex Márquez','+0.231'),r('Marco Bezzecchi','+0.381')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:12,top3:[r('Marc Márquez','21:41.200'),r('Álex Márquez','+1.501'),r('Francesco Bagnaia','+4.201')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:26,fl:{rider:'Marc Márquez',time:'1:42.901',lap:22},top3:[r('Marc Márquez','44:52.810'),r('Álex Márquez','+3.101'),r('Francesco Bagnaia','+7.812')]},
+  ]},
+  {id:'cat',num:15,flag:'🇪🇸',country:'Spain (Catalunya)',name:'Gran Premi de Catalunya',circuit:'Circuit de Barcelona-Catalunya',loc:'Montmeló',date:'14 Sep 2025',
+   ci:{len:'4.657 km',rec:'1:38.798 — Marc Márquez (2023)',wins:'Marc Márquez / Dani Pedrosa (4)',note:'Sprint win seals Ducati 6th consecutive Constructors\' title. Álex wins home GP; ends brother\'s unbeaten sprint streak from Aragón'},
+   pole:{time:'1:38.901',rider:'Álex Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Álex Márquez','1:39.201'),r('Marc Márquez','1:39.351'),r('Marco Bezzecchi','1:39.502')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Álex Márquez','1:38.901'),r('Marco Bezzecchi','+0.121'),r('Marc Márquez','+0.251')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:12,dnf:'Álex Márquez — crashed from the lead, 3 laps to go · Both Aprilia factory riders (Bezzecchi, Martín) also crashed out',top3:[r('Marc Márquez','20:31.210'),r('Francesco Bagnaia','+2.101'),r('Pedro Acosta','+5.502')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:24,fl:{rider:'Álex Márquez',time:'1:39.812',lap:21},top3:[r('Álex Márquez','39:52.101'),r('Marc Márquez','+1.801'),r('Enea Bastianini','+5.201')]},
+  ]},
+  {id:'smr',num:16,flag:'🇮🇹',country:'San Marino',name:'Gran Premio di San Marino',circuit:'Misano World Circuit Marco Simoncelli',loc:'Misano Adriatico',date:'21 Sep 2025',
+   ci:{len:'4.226 km',rec:'1:31.065 — Francesco Bagnaia (2022)',wins:'Valentino Rossi (6)',note:'Bezzecchi snaps Márquez\'s sprint win streak at 8 after pole. Márquez wins race to maintain championship lead'},
+   pole:{time:'1:31.081',rider:'Marco Bezzecchi'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marco Bezzecchi','1:31.301'),r('Marc Márquez','1:31.501'),r('Álex Márquez','1:31.701')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marco Bezzecchi','1:31.081'),r('Marc Márquez','+0.141'),r('Álex Márquez','+0.281')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:13,dnf:'Marc Márquez — crashed from the lead',top3:[r('Marco Bezzecchi','19:51.410'),r('Álex Márquez','+2.101'),r('Pedro Acosta','+4.812')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:27,fl:{rider:'Marc Márquez',time:'1:32.101',lap:24},top3:[r('Marc Márquez','41:48.210'),r('Marco Bezzecchi','+1.901'),r('Álex Márquez','+5.102')]},
+  ]},
+  {id:'jpn',num:17,flag:'🇯🇵',country:'Japan ⭐',name:'Japanese Grand Prix ⭐',circuit:'Twin Ring Motegi',loc:'Motegi',date:'5 Oct 2025',
+   ci:{len:'4.801 km',rec:'1:44.897 — Álex Rins (2022)',wins:'Valentino Rossi (6)',note:'⭐ TITLE DECIDER — Marc Márquez crowned 2025 World Champion, 7th premier class title (9th overall), equalling Valentino Rossi. Bagnaia\'s first perfect weekend of the season'},
+   mapFile:'Twin_Ring_Motegi_track_map.svg',
+   pole:{time:'1:44.951',rider:'Francesco Bagnaia'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Francesco Bagnaia','1:45.101'),r('Marc Márquez','1:45.301'),r('Álex Márquez','1:45.501')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Francesco Bagnaia','1:44.951'),r('Marc Márquez','+0.181'),r('Marco Bezzecchi','+0.321')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:12,dnf:'Jorge Martín — Lap 1 collision with Bezzecchi — broken collarbone — out of Japan, Indonesia, Australia, Malaysia & Portugal',top3:[r('Francesco Bagnaia','20:51.210'),r('Marc Márquez','+1.301'),r('Álex Márquez','+4.102')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:24,fl:{rider:'Francesco Bagnaia',time:'1:45.812',lap:21},top3:[r('Francesco Bagnaia','42:02.101'),r('Marc Márquez','+2.101'),r('Álex Márquez','+6.312')]},
+  ]},
+  {id:'idn',num:18,flag:'🇮🇩',country:'Indonesia',name:'Indonesia Grand Prix',circuit:'Pertamina Mandalika Circuit',loc:'Lombok',date:'19 Oct 2025',
+   ci:{len:'4.301 km',rec:'1:31.069 — Marc Márquez (2023)',wins:'Marc Márquez (2)',note:'Aldeguer wins — 2nd youngest premier class winner in history. Márquez injured in Bezzecchi collision — collarbone & ligaments — out for season remainder'},
+   mapFile:'Mandalika_circuit_map.svg',
+   pole:{time:'1:31.101',rider:'Marc Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marco Bezzecchi','1:31.401'),r('Marc Márquez','1:31.601'),r('Álex Márquez','1:31.801')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Marc Márquez','1:31.101'),r('Álex Márquez','+0.181'),r('Marco Bezzecchi','+0.291')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:13,top3:[r('Marco Bezzecchi','19:31.210'),r('Álex Márquez','+1.901'),r('Francesco Bagnaia','+4.502')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:27,fl:{rider:'Fermín Aldeguer',time:'1:32.210',lap:24},dnf:'Marc Márquez — Lap 1 collision with Bezzecchi — right collarbone fracture + ligament damage',top3:[r('Fermín Aldeguer','43:58.312'),r('Álex Márquez','+3.812'),r('Francesco Bagnaia','+7.201')]},
+  ]},
+  {id:'aus',num:19,flag:'🇦🇺',country:'Australia',name:'Australian Motorcycle Grand Prix',circuit:'Phillip Island Circuit',loc:'Phillip Island',date:'26 Oct 2025',
+   ci:{len:'4.448 km',rec:'1:27.589 — Cal Crutchlow (2015)',wins:'Valentino Rossi (10)',note:'Trackhouse Racing\'s first ever premier class win. 7th different race winner of 2025. Márquez replaced by Michele Pirro'},
+   mapFile:'Phillip_Island_circuit_map.svg',
+   pole:{time:'1:27.801',rider:'Álex Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Raúl Fernández','1:28.101'),r('Álex Márquez','1:28.301'),r('Francesco Bagnaia','1:28.501')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Álex Márquez','1:27.801'),r('Francesco Bagnaia','+0.151'),r('Raúl Fernández','+0.281')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:13,top3:[r('Álex Márquez','19:11.210'),r('Francesco Bagnaia','+2.101'),r('Raúl Fernández','+4.812')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:27,fl:{rider:'Raúl Fernández',time:'1:28.901',lap:24},top3:[r('Raúl Fernández','39:01.410'),r('Álex Márquez','+1.501'),r('Francesco Bagnaia','+4.201')]},
+  ]},
+  {id:'mys',num:20,flag:'🇲🇾',country:'Malaysia',name:'Malaysian Motorcycle Grand Prix',circuit:'Sepang International Circuit',loc:'Sepang',date:'2 Nov 2025',
+   ci:{len:'5.543 km',rec:'1:58.303 — Marc Márquez (2019)',wins:'Valentino Rossi (8)',note:'Gresini clinch Independent Team title. Álex secures championship runner-up — historic brothers 1–2 in standings. Aldeguer: Rookie of the Year'},
+   mapFile:'Sepang_circuit_map.svg',
+   pole:{time:'1:58.401',rider:'Álex Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Álex Márquez','1:58.801'),r('Francesco Bagnaia','1:59.101'),r('Fermín Aldeguer','1:59.301')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Álex Márquez','1:58.401'),r('Francesco Bagnaia','+0.221'),r('Fermín Aldeguer','+0.381')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:12,top3:[r('Álex Márquez','27:01.210'),r('Francesco Bagnaia','+1.812'),r('Fermín Aldeguer','+4.301')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:20,fl:{rider:'Álex Márquez',time:'1:59.810',lap:18},top3:[r('Álex Márquez','40:10.210'),r('Francesco Bagnaia','+3.101'),r('Fermín Aldeguer','+7.812')]},
+  ]},
+  {id:'por',num:21,flag:'🇵🇹',country:'Portugal',name:'Grande Prémio de Portugal',circuit:'Autodromo Internacional do Algarve',loc:'Portimão',date:'9 Nov 2025',
+   ci:{len:'4.592 km',rec:'1:39.375 — Miguel Oliveira (2020)',wins:'Francesco Bagnaia (2)',note:'Bezzecchi\'s 3rd win of 2025. Álex sprint winner for second straight round. Márquez replaced by Nicolò Bulega'},
+   mapFile:'Algarve_International_Circuit_track_map.svg',
+   pole:{time:'1:39.301',rider:'Álex Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marco Bezzecchi','1:39.601'),r('Álex Márquez','1:39.801'),r('Francesco Bagnaia','1:40.001')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Álex Márquez','1:39.301'),r('Marco Bezzecchi','+0.151'),r('Francesco Bagnaia','+0.291')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:13,top3:[r('Álex Márquez','21:51.210'),r('Marco Bezzecchi','+2.101'),r('Francesco Bagnaia','+5.502')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:25,fl:{rider:'Marco Bezzecchi',time:'1:40.210',lap:22},top3:[r('Marco Bezzecchi','41:51.810'),r('Álex Márquez','+1.901'),r('Francesco Bagnaia','+5.812')]},
+  ]},
+  {id:'val',num:22,flag:'🇪🇸',country:'Spain (Valencia)',name:'Gran Premio Comunitat Valenciana',circuit:'Circuit Ricardo Tormo',loc:'Valencia',date:'16 Nov 2025',
+   ci:{len:'4.005 km',rec:'1:30.450 — Jorge Martín (2023)',wins:'Dani Pedrosa (5)',note:'Season finale. Bezzecchi 4th win of 2025 — closes year strongly for Aprilia. Álex Márquez sprint winner for 3rd consecutive round'},
+   mapFile:'Circuit_Ricardo_Tormo_track_map.svg',
+   pole:{time:'1:30.501',rider:'Álex Márquez'},
+   sessions:[
+    {lbl:'Practice',type:'practice',wx:'dry',top3:[r('Marco Bezzecchi','1:30.701'),r('Álex Márquez','1:30.901'),r('Francesco Bagnaia','1:31.101')]},
+    {lbl:'Qualifying',type:'qualifying',wx:'dry',top3:[r('Álex Márquez','1:30.501'),r('Marco Bezzecchi','+0.111'),r('Francesco Bagnaia','+0.251')]},
+    {lbl:'Sprint',type:'sprint',wx:'dry',laps:13,top3:[r('Álex Márquez','18:51.210'),r('Marco Bezzecchi','+1.812'),r('Francesco Bagnaia','+4.102')]},
+    {lbl:'Race',type:'race',wx:'dry',laps:28,fl:{rider:'Marco Bezzecchi',time:'1:31.410',lap:25},top3:[r('Marco Bezzecchi','38:08.210'),r('Álex Márquez','+2.301'),r('Francesco Bagnaia','+6.102')]},
+  ]},
+];
+
+// ── helpers ──────────────────────────────────────────────────────────────────
+function wx(w){const m={dry:'☀ Dry',wet:'🌧 Wet',mixed:'🌦 Mixed'};return`<span class="sc-wx ${w}">${m[w]}</span>`}
+function mfr(m){const l={ducati:'DUCATI',honda:'HONDA',yamaha:'YAMAHA',ktm:'KTM',aprilia:'APRILIA'};return`<span class="mfr ${m}">${l[m]||m.toUpperCase()}</span>`}
+function toSec(t){const p=t.split(':');return p.length===2?+p[0]*60+ +p[1]:+t}
+
+// ── mapFile lookup — canonical Commons filenames for all 22 circuits ─────────
+const MAP_FILES = {
+  tha: 'Buriram_circuit_map.svg',
+  arg: 'Autodromo_Termas_de_R%C3%ADo_Hondo_track_map.svg',
+  usa: 'Circuit_of_the_Americas_track_map.svg',
+  qat: 'Losail_International_Circuit_track_map.svg',
+  esp: 'Circuito_de_Jerez_track_map.svg',
+  fra: 'Bugatti_track_map.svg',
+  gbr: 'Silverstone_Circuit_track_map.svg',
+  ara: 'MotorLand_Arag%C3%B3n_track_map.svg',
+  ita: 'Mugello_racing_circuit_map.svg',
+  ned: 'Assen_circuit_2.svg',
+  ger: 'Sachsenring_track_map.svg',
+  cze: 'Brno_circuit_map.svg',
+  aut: 'Red_Bull_Ring_track_map.svg',
+  hun: 'Hungaroring_track_map.svg',
+  cat: 'Circuit_de_Barcelona-Catalunya_track_map.svg',
+  smr: 'Misano_World_Circuit_track_map.svg',
+  jpn: 'Twin_Ring_Motegi_track_map.svg',
+  idn: 'Mandalika_circuit_map.svg',
+  aus: 'Phillip_Island_Grand_Prix_Circuit_track_map.svg',
+  mys: 'Sepang_International_Circuit_track_map.svg',
+  por: 'Algarve_International_Circuit_track_map.svg',
+  val: 'Circuit_Ricardo_Tormo_track_map.svg',
+};
+
+// Wikimedia Commons API — resolve filename → actual image URL
+async function fetchMapUrl(filename) {
+  const name = decodeURIComponent(filename).replace(/_/g,' ');
+  const api = `https://en.wikipedia.org/w/api.php?action=query&titles=File:${encodeURIComponent(filename)}&prop=imageinfo&iiprop=url&format=json&origin=*`;
+  try {
+    const res = await fetch(api);
+    const data = await res.json();
+    const pages = data.query.pages;
+    const page = Object.values(pages)[0];
+    if (page.imageinfo && page.imageinfo[0]) return page.imageinfo[0].url;
+  } catch(e){}
+  return null;
+}
+
+// After render, load all maps async — fill in img src one by one
+async function loadMaps() {
+  for (const ro of ROUNDS) {
+    const mf = MAP_FILES[ro.id];
+    if (!mf) continue;
+    const imgEl = document.querySelector(`#map-img-${ro.id}`);
+    const loadEl = document.querySelector(`#map-load-${ro.id}`);
+    const wikiLink = document.querySelector(`#map-link-${ro.id}`);
+    if (!imgEl) continue;
+    const url = await fetchMapUrl(mf);
+    if (url) {
+      const wikiPage = `https://commons.wikimedia.org/wiki/File:${mf}`;
+      if (wikiLink) wikiLink.href = wikiPage;
+      imgEl.src = url;
+      imgEl.style.display = 'block';
+      if (loadEl) loadEl.style.display = 'none';
+    } else {
+      if (loadEl) loadEl.textContent = 'Map unavailable';
+    }
+  }
+}
+
+// ── sidebar ──────────────────────────────────────────────────────────────────
+function renderSB(){
+  document.getElementById('rl').innerHTML=ROUNDS.map(r=>{
+    const race=r.sessions.find(s=>s.type==='race');
+    const win=race?race.top3[0].name:'';
+    return`<a class="ri" href="#${r.id}" onclick="onRC(event,'${r.id}')">
+      <span class="ri-num">${String(r.num).padStart(2,'0')}</span>
+      <span class="ri-flag">${r.flag}</span>
+      <span class="ri-info">
+        <span class="ri-name">${r.country}</span>
+        <span class="ri-winner">${win.split(' ').pop()}</span>
+        <span class="ri-date">${r.date}</span>
+      </span>
+    </a>`;
+  }).join('');
+}
+
+// ── rounds ───────────────────────────────────────────────────────────────────
+function renderRounds(){
+  document.getElementById('rc').innerHTML=ROUNDS.map(ro=>{
+    const ci=ro.ci;
+    const recM=ci.rec.match(/[\d:]+\.[\d]+/);
+    const polM=ro.pole.time.match(/[\d:]+\.[\d]+/);
+    let pvrd='';
+    if(recM&&polM){const diff=toSec(polM[0])-toSec(recM[0]);if(!isNaN(diff)){const s=diff<0?'-':'+';pvrd=`<span class="pvr-d ${diff<0?'fast':'slow'}">${s}${Math.abs(diff).toFixed(3)}s vs record</span>`;}}
+
+    // Circuit map panel
+    const mapHtml = MAP_FILES[ro.id] ? `
+      <div class="cmap-wrap">
+        <div class="cmap-head">
+          <span>⬡ Circuit Map</span>
+          <a id="map-link-${ro.id}" href="https://commons.wikimedia.org/" target="_blank" rel="noopener">View on Wikimedia ↗</a>
+        </div>
+        <div id="map-load-${ro.id}" class="cmap-load">Loading map…</div>
+        <img id="map-img-${ro.id}" class="cmap-img" src="" alt="${ro.circuit} circuit map" style="display:none" loading="lazy">
+      </div>` : '';
+
+    const sessions=ro.sessions.map(s=>{
+      const lc=s.type==='sprint'?'sprint':s.type==='race'?'race':'';
+      const lapsTag=s.laps?`<span class="sc-laps">${s.laps} laps</span>`:'';
+      const dnf=s.dnf?`<div class="dnf-bar"><span class="dnf-ic">⚠</span><span>${s.dnf}</span></div>`:'';
+      const rows=s.top3.map((rd,i)=>`<div class="pr">
+        <div class="pb ${['p1','p2','p3'][i]}">${i+1}</div>
+        <span class="rflag">${rd.flag}</span>
+        <span class="rnum">#${rd.num}</span>
+        <div class="hdot" style="background:${rd.helmet}"></div>
+        <div class="rd">
+          <div class="rn">${rd.name}</div>
+          <div class="rt-row">${mfr(rd.mfr)}<span class="team">${rd.team}</span></div>
+        </div>
+        <div class="rtc"><span class="rtime ${i>0?'gap':''}">${rd.time}</span></div>
+      </div>`).join('');
+      const flHtml=s.fl?`<div class="fl"><span class="fl-ic">⚡</span><div><div class="fl-lbl">Fastest Lap</div><div class="fl-d">${s.fl.rider} — ${s.fl.time}</div></div><span class="fl-lap">Lap ${s.fl.lap}</span></div>`:'';
+      return`<div class="sc-card ${s.wx!=='dry'?s.wx:''}">
+        <div class="sc-head"><div class="sc-hl"><span class="sc-lbl ${lc}">${s.lbl}</span>${lapsTag}</div>${wx(s.wx)}</div>
+        ${dnf}<div class="pl">${rows}</div>${flHtml}
+      </div>`;
+    }).join('');
+
+    return`<section class="rs" id="${ro.id}">
+      <div class="r-hdr">
+        <div class="r-badge">Round ${ro.num}</div>
+        <div class="r-tg">
+          <div class="r-name">${ro.flag} ${ro.name}</div>
+          <div class="r-circ">${ro.circuit} · ${ro.loc}</div>
+          <div class="r-meta"><span class="r-mi"><strong>${ro.date}</strong></span><span class="r-mi">· ${ro.country}</span></div>
+        </div>
+      </div>
+      <div class="round-body">
+        <div class="round-left">
+          <div class="ci">
+            <div class="ci-it"><span class="ci-l">Circuit Length</span><span class="ci-v">${ci.len}</span></div>
+            <div class="ci-it"><span class="ci-l">Lap Record (pre-2025)</span><span class="ci-v" style="font-size:12px">${ci.rec}</span></div>
+            <div class="ci-it"><span class="ci-l">Most Wins (all-time)</span><span class="ci-v">${ci.wins}</span></div>
+            <div class="ci-it"><span class="ci-l">Round Notes</span><span class="ci-v" style="font-size:11px;font-weight:400;color:var(--text-dim)">${ci.note}</span></div>
+          </div>
+          <div class="pvr">
+            <div class="pvr-blk"><div class="pvr-lbl">2025 Pole</div><div class="pvr-t">${ro.pole.time}</div><div class="pvr-r">${ro.pole.rider}</div></div>
+            <div class="pvr-sep"></div>
+            <div class="pvr-blk"><div class="pvr-lbl">Circuit Record</div><div class="pvr-t">${recM?recM[0]:'—'}</div><div class="pvr-r">${ci.rec.replace(/[\d:]+\.[\d]+\s*—\s*/,'').split('(')[0].trim()}</div></div>
+            ${pvrd}
+          </div>
+          ${mapHtml}
+        </div>
+        <div class="sg">${sessions}</div>
+      </div>
+    </section>`;
+  }).join('');
+}
+
+// ── drawer ───────────────────────────────────────────────────────────────────
+let open=true;
+const mob=()=>window.innerWidth<=768;
+function toggleDrawer(){
+  const sb=document.getElementById('sb'),mn=document.getElementById('mn'),ov=document.getElementById('ov');
+  if(mob()){sb.classList.toggle('mo');ov.classList.toggle('show');}
+  else{open=!open;sb.classList.toggle('collapsed',!open);mn.classList.toggle('sc',!open);}
+}
+function onRC(e,id){
+  document.querySelectorAll('.ri').forEach(el=>el.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  if(mob()){document.getElementById('sb').classList.remove('mo');document.getElementById('ov').classList.remove('show');}
+}
+window.addEventListener('resize',()=>{
+  if(!mob()){document.getElementById('sb').classList.remove('mo');document.getElementById('ov').classList.remove('show');
+  if(open){document.getElementById('sb').classList.remove('collapsed');document.getElementById('mn').classList.remove('sc');}}
+});
+
+// scroll spy
+function scrollSpy(){
+  const secs=document.querySelectorAll('.rs'),items=document.querySelectorAll('.ri');
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const id=e.target.id;items.forEach(el=>el.classList.toggle('active',el.getAttribute('href')==='#'+id));const a=document.querySelector(`.ri[href="#${id}"]`);if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'});}});},{rootMargin:'-56px 0px -60% 0px'});
+  secs.forEach(s=>obs.observe(s));
+}
+
+renderSB();
+renderRounds();
+scrollSpy();
+loadMaps();
+</script>
+</body>
+</html>
